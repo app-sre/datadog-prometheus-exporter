@@ -8,7 +8,7 @@ RUN CGO_ENABLED=0 go build -o datadog-prometheus-exporter -a -installsuffix cgo 
 FROM builder as test
 RUN go test ./...
 
-FROM registry.access.redhat.com/ubi9-minimal@sha256:969c614c9128a36df6652a1b2a4e8cd20f3bb8ee0e95b4a2942389d374e82d74
+FROM registry.access.redhat.com/ubi9-minimal@sha256:1d62b1883cb801db5602de69e125bc565651709dd454556f13a722b731445820
 RUN microdnf update -y && microdnf install -y ca-certificates && rm -rf /var/cache/yum
 COPY --from=builder /build/datadog-prometheus-exporter /
 ENTRYPOINT ["/datadog-prometheus-exporter"]
